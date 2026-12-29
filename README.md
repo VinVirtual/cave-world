@@ -61,6 +61,7 @@ The example cave, 24 views along the ride, drawn by headless Chrome. Raw numbers
 | Draw calls, middle and worst view, and the budget | 15 and 48 of 90 | 12 and 23 of 60 |
 | Triangles drawn, middle and worst view | 218,353 and 591,417 | 63,911 and 104,304 |
 | Geometry sent to the graphics card | 12.4 MB | 5.7 MB |
+| Time to build, one run in Node on this machine | 2.6 s | 0.9 s |
 
 On desktop the pool is a real mirror, so views of it draw the scene twice. The worst view counts both passes.
 
@@ -76,7 +77,7 @@ The module's source is 161 KB, 52 KB compressed with gzip, plus three.js and a p
 - **Detail stops at the cell size** (0.36 m or 0.58 m). Finer relief is in the shader, so outlines close to the camera are smooth.
 - Collision treats items as upright cylinders. A flying camera collides with rock, not with items.
 - The mirror in a pool is for the desktop tier and one pool at a time. Phones get a soft reflection of the light.
-- WebGL 2 with `WebGLRenderer` only, not `WebGPURenderer`. Tested on Linux with Chrome and three.js 0.188. Not tested in Safari or Firefox.
+- WebGL 2 with `WebGLRenderer` only, not `WebGPURenderer`. Browser checks pass on Linux in Chrome, with three.js 0.170 and 0.188. Not tested in Safari or Firefox.
 
 ## Install
 
