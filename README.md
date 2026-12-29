@@ -70,7 +70,7 @@ The module's source is 161 KB, 52 KB compressed with gzip, plus three.js and a p
 ## Limits
 
 - **Not tested on a real phone.** The phone budget is a design target, measured in a phone-sized window of desktop Chrome. Try it on real phones before you rely on it.
-- **No frame rate is claimed.** The machine used here has no graphics card. The haze is the heaviest part: it reads a 3D texture 5 times (phone) or 10 times (desktop) for each pixel.
+- **No frame rate is claimed.** The measurements were drawn by the processor, not a graphics card. The haze is the heaviest part: it reads a 3D texture 5 times (phone) or 10 times (desktop) for each pixel.
 - **One floor per point of the map.** Tunnels cannot pass over or under each other. No ladders, swimming, climbing or falling.
 - **The light is stored.** Lamps cannot move, and items do not cast shadows on the rock, apart from a soft dark ring at their feet. Only the visitor's torch is live, and it has no shadow.
 - **The cave has its own materials.** three.js lights do not light it, and it does not light your models. Add a light near them.
