@@ -1,0 +1,55 @@
+:root {
+  --ink: oklch(94% 0.03 80); --quiet: oklch(78% 0.04 75); --lamp: oklch(80% 0.15 68); --rock: oklch(17% 0.02 55 / 0.78); --deep: #07090d;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --edge: max(1.1rem, env(safe-area-inset-left)); --foot: max(1.1rem, env(safe-area-inset-bottom)); --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { box-sizing: border-box; margin: 0 }
+html, body { height: 100%; overflow: hidden; background: var(--deep); color: var(--ink); font: 400 1rem/1.4 var(--serif); overscroll-behavior: none }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+#view:active { cursor: grabbing }
+#view:focus-visible { box-shadow: inset 0 0 0 2px var(--lamp) }
+
+header { position: fixed; left: var(--edge); top: max(1rem, env(safe-area-inset-top)); max-width: min(30rem, 78vw); pointer-events: none; text-shadow: 0 1px 14px #000, 0 0 3px #000 }
+h1 { font: italic 400 clamp(1.7rem, 1.2rem + 2.2vw, 3.1rem)/1 var(--serif); letter-spacing: -0.015em }
+#hint { margin-top: 0.45rem; color: var(--quiet); font-size: 0.95rem; max-width: 34ch; transition: opacity 0.9s }
+#hint.gone { opacity: 0 }
+
+#panel { position: fixed; left: var(--edge); bottom: var(--foot); display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem 1.5rem; max-width: calc(100vw - 2 * var(--edge)) }
+#panel[hidden] { display: none }
+fieldset { border: 0; padding: 0; display: flex; background: var(--rock); border-radius: 3px 3px 10px 3px; position: relative; box-shadow: 0 1px 0 oklch(100% 0 0 / 0.08) inset, 0 10px 30px #0008 }
+legend { position: absolute; top: -1.35rem; left: 0.1rem; font-size: 0.8rem; font-style: italic; color: var(--quiet); text-shadow: 0 0 6px #000 }
+label { position: relative; cursor: pointer }
+label input { position: absolute; inset: 0; opacity: 0; cursor: pointer }
+label span, button, #seed { display: flex; align-items: center; min-height: 2.75rem; padding: 0 0.95rem; font: inherit; color: var(--quiet); transition: color 0.2s }
+label span::after { content: ""; position: absolute; left: 0.95rem; right: 0.95rem; bottom: 0.5rem; height: 2px; background: var(--lamp); transform: scaleX(0); transform-origin: left; transition: transform 0.45s var(--ease) }
+label input:checked + span { color: var(--ink) }
+label input:checked + span::after { transform: scaleX(1) }
+label input:focus-visible + span, button:focus-visible, #seed:focus-visible { outline: 2px solid var(--lamp); outline-offset: -3px; border-radius: 4px }
+#seed { width: 8.5rem; background: none; border: 0; color: var(--ink); font-size: 1rem }
+#seed::placeholder { color: oklch(66% 0.03 75) }
+button { background: none; border: 0; color: var(--lamp); cursor: pointer }
+button:active { transform: translateY(1px) }
+@media (hover: hover) { label:hover span { color: var(--ink) } button:hover { color: var(--ink) } }
+
+#stick { position: fixed; width: 112px; height: 112px; margin: -56px; border-radius: 50%; border: 1.5px solid oklch(94% 0.03 80 / 0.35); pointer-events: none }
+#stick[hidden] { display: none }
+#stick i { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: oklch(80% 0.15 68 / 0.55) }
+
+#cover { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; background: radial-gradient(70vmin 60vmin at 50% 46%, #24150a, var(--deep) 75%); transition: opacity 1.4s ease; padding: 1.5rem; text-align: center }
+#cover.open { opacity: 0; pointer-events: none }
+#step { font-style: italic; font-size: 1.25rem }
+#shaft { width: 3px; height: 9rem; background: oklch(100% 0 0 / 0.1); overflow: hidden }
+#shaft i { display: block; height: 100%; background: var(--lamp); transform: scaleY(0); transform-origin: top; transition: transform 0.25s linear }
+#problem { white-space: pre-wrap; text-align: left; max-width: 46rem; color: oklch(80% 0.12 35) }
+body.film header, body.film #panel, body.film #menu, body.film #cover { display: none }
+#menu { display: none }
+/* On small screens the thumbs need the lower half, so the choices fold away at the top. */
+@media (max-width: 560px) {
+  header { max-width: calc(100vw - 11.5rem) }
+  #menu:not([hidden]) { display: flex; position: fixed; right: max(0.8rem, env(safe-area-inset-right)); top: max(0.8rem, env(safe-area-inset-top)); background: var(--rock); border-radius: 3px 3px 10px 3px; padding: 0 0.8rem; font-size: 0.95rem }
+  #panel { bottom: auto; top: calc(max(0.8rem, env(safe-area-inset-top)) + 3.2rem); left: auto; right: max(0.8rem, env(safe-area-inset-right)); flex-direction: column; align-items: flex-end; gap: 0.4rem; visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity 0.2s, transform 0.35s var(--ease), visibility 0.2s }
+  #menu[aria-expanded=true] + #panel { visibility: visible; opacity: 1; transform: none }
+  body:has(#menu[aria-expanded=true]) #hint { opacity: 0 }
+  legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+}
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important } }

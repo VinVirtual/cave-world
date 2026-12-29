@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090d">
+<title>Lantern Deep: a cave grown from a seed</title>
+<meta name="description" content="Walk, fly or ride through a cave that is built in your browser from a few lines of JSON.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "../../node_modules/three/build/three.module.js", "cave-world": "../../src/index.js" } }</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="A 3D cave. Use W A S D or the arrow keys to move and drag to look."></canvas>
+<div id="stick" hidden><i></i></div>
+
+<header>
+  <h1 id="title">Lantern Deep</h1>
+  <p id="hint" role="status">Sit back and look around.</p>
+</header>
+
+<button id="menu" type="button" aria-expanded="false" aria-controls="panel" hidden>Travel and light</button>
+<form id="panel" hidden>
+  <fieldset id="modes">
+    <legend>Travel</legend>
+    <label><input type="radio" name="mode" value="ride" checked><span>Ride</span></label>
+    <label><input type="radio" name="mode" value="walk"><span>Walk</span></label>
+    <label><input type="radio" name="mode" value="fly"><span>Fly</span></label>
+  </fieldset>
+  <fieldset id="moods">
+    <legend>Light</legend>
+    <label><input type="radio" name="mood" value="lantern" checked><span>Lantern</span></label>
+    <label><input type="radio" name="mood" value="crystal"><span>Crystal</span></label>
+    <label><input type="radio" name="mood" value="deepgreen"><span>Green</span></label>
+  </fieldset>
+  <fieldset id="grow">
+    <legend>Seed</legend>
+    <input id="seed" name="seed" maxlength="40" autocomplete="off" spellcheck="false" aria-label="Seed for a new cave" placeholder="any word">
+    <button type="submit">Grow</button>
+  </fieldset>
+</form>
+
+<div id="cover">
+  <p id="step">Waking the lamps</p>
+  <div id="shaft" role="progressbar" aria-label="Building the cave" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+  <p id="problem" role="alert" hidden></p>
+</div>
+</body>
+</html>
